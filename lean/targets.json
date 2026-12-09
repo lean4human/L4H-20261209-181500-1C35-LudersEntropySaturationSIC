@@ -24,6 +24,30 @@
           "value": "定理 2 给出纯态输入的平均输出熵上界，并证明同一维数中的 SIC 可达到该上界。猜想给出逆向蕴含，从而用熵上界能否恰好达到刻画 SIC 是否存在。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero is excluded. Dimension one is admitted with the identity effect and zero entropy bound. Singular output states use zero spectral contribution at zero.",
+        "correspondence": {
+          "conclusion": "The proposition concludes existence of a rank-one equiangular MIC over the same complex matrix dimension.",
+          "correspondence": "The universally quantified implication Lean states for each MIC is equivalent to the implication from achievability in the original conjecture.",
+          "definitions": "Section I supplies MIC, SIC and Equation (4). The pure-state Haar convention is on page 2, and Section III defines the entropy in Equation (35) on page 4.",
+          "hypotheses": "The frozen proposition assumes a positive finite dimension, a normalized, linearly independent positive MIC, and exact equality of the pure-input averaged output entropy with the bound.",
+          "reviewer": "site-review-HJBgoTD09P-GOBsFIESrG-sHJTqZAjg3pnwNVS4mcnY",
+          "scope": "All positive dimensions are included. The result reviewed here is the necessity implication in Theorem 2 and carries the source's open-question registration.",
+          "source_statement": "Section III, Conjecture 1, page 5, says equality in Theorem 2 is achievable only if a SIC exists in dimension d."
+        },
+        "dependencies": "The frozen file imports Mathlib. Its matrix operations, CFC and Haar measure define the target. The later proof adapter and its fixed TrureTuring import are separate from the target definition.",
+        "domains": "The dimension is a positive natural number. Inputs and effects are complex square matrices. The integral is real, over normalized Haar probability on the compact unitary group.",
+        "evidence": {
+          "audit_sha256": "df38c4be38c862d4a6df059738f2c6ecf024bf1ac591e994a4843bc0d2d541dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9a6d616aaff216e5e19a3db5d4db4fd5b34a813c19130f0dcbbbab6feded9592"
+        },
+        "nonvacuity": "In dimension one the identity effect is an attaining MIC and a SIC. In dimensions with an existing SIC, Theorem 2 supplies an attaining channel, without assuming all dimensions have a SIC.",
+        "preparer": "site-publication-9709c8b1b9722eb4e7b1bd8daab293d71f9377ac",
+        "reviewer": "site-review-HJBgoTD09P-GOBsFIESrG-sHJTqZAjg3pnwNVS4mcnY",
+        "source_sha256": "e6adcb037c4e4d7bb5584f7229a3257cc4331b82154d55e9e6805106e35d77c2",
+        "target_digest": "b8ec5abaf2c890579a54bd1f4e2e579c139d6903fad6f3ef10c0cd222aaab4f6"
+      },
       "source": {
         "authors": [
           "John B. DeBrota",
@@ -35,7 +59,7 @@
         "revision": "9709c8b1b9722eb4e7b1bd8daab293d71f9377ac",
         "sha256": "e6adcb037c4e4d7bb5584f7229a3257cc4331b82154d55e9e6805106e35d77c2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b8ec5abaf2c890579a54bd1f4e2e579c139d6903fad6f3ef10c0cd222aaab4f6"
     }
   }
