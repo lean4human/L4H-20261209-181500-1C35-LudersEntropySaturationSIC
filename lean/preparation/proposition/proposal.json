@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a positive integer and let $E=(E_i)_{i=1}^{d^2}$ be a minimal informationally complete (MIC) measurement on $\\mathbb C^d$.",
+      "id": "positive-dimension-and-family",
+      "lean_fragment": "  ∀ (d : ℕ) [NeZero d] (e : Fin (d ^ 2) → L4HLudersMatrix d),\n    l4hLudersIsMIC d e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $d^2$ effects of a MIC are positive semidefinite, are linearly independent over $\\mathbb C$, and sum to the identity.",
+      "id": "mic-definition",
+      "lean_fragment": "def l4hLudersIsMIC (d : ℕ) (e : Fin (d ^ 2) → L4HLudersMatrix d) : Prop :=\n  (∀ i, (e i).PosSemidef) ∧\n    (∑ i, e i = 1) ∧ LinearIndependent ℂ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal E_E(X)=\\sum_{i=1}^{d^2}\\sqrt{E_i}\\,X\\,\\sqrt{E_i}.\n$$",
+      "id": "luders-channel",
+      "lean_fragment": "noncomputable def l4hLudersOutput {d : ℕ} (e : Fin (d ^ 2) → L4HLudersMatrix d)\n    (x : L4HLudersMatrix d) : L4HLudersMatrix d :=\n  ∑ i, CFC.sqrt (e i) * x * CFC.sqrt (e i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mu$ be normalized Haar measure on $\\mathrm U(d)$, take $P_0=|0\\rangle\\langle 0|$",
+      "id": "haar-pure-input",
+      "lean_fragment": "noncomputable def l4hLudersAverageOutputEntropy (d : ℕ) [NeZero d]\n    (e : Fin (d ^ 2) → L4HLudersMatrix d) : ℝ :=\n  letI : CompactSpace (Matrix.unitaryGroup (Fin d) ℂ) := l4hLudersUnitaryCompact d\n  letI : MeasurableSpace (Matrix.unitaryGroup (Fin d) ℂ) := borel _\n  letI : BorelSpace (Matrix.unitaryGroup (Fin d) ℂ) := ⟨rfl⟩\n  ∫ u : Matrix.unitaryGroup (Fin d) ℂ,\n    let p : L4HLudersMatrix d := u.1 * Matrix.single 0 0 1 * u.1ᴴ\n    let output := CStarMatrix.ofMatrix (l4hLudersOutput e p)\n    (Matrix.trace (CStarMatrix.ofMatrix.symm (cfc Real.negMulLog output))).re\n  ∂(Measure.haarMeasure (⊤ : PositiveCompacts (Matrix.unitaryGroup (Fin d) ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $S(\\rho)=-\\operatorname{tr}(\\rho\\log\\rho)$ for von Neumann entropy.",
+      "id": "von-neumann-entropy",
+      "lean_fragment": "    let output := CStarMatrix.ofMatrix (l4hLudersOutput e p)\n    (Matrix.trace (CStarMatrix.ofMatrix.symm (cfc Real.negMulLog output))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The logarithm is natural and we use $0\\log 0=0$ in the entropy.",
+      "id": "entropy-log-convention",
+      "lean_fragment": "    (Matrix.trace (CStarMatrix.ofMatrix.symm (cfc Real.negMulLog output))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\int_{\\mathrm U(d)} S\\bigl(\\mathcal E_E(UP_0U^\\dagger)\\bigr)\\,d\\mu(U)\n=\\log(d+1)-\\frac{2}{d+1}\\log 2,\n$$",
+      "id": "exact-entropy-saturation",
+      "lean_fragment": "    l4hLudersAverageOutputEntropy d e = Real.log (d + 1) - 2 / (d + 1) * Real.log 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then a symmetric informationally complete (SIC) measurement exists on $\\mathbb C^d$.",
+      "id": "same-dimension-sic-existence",
+      "lean_fragment": "    ∃ f : Fin (d ^ 2) → L4HLudersMatrix d, l4hLudersIsSIC d f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A SIC is a rank-one equiangular MIC. In such a MIC $F=(F_i)_{i=1}^{d^2}$, every effect is a positive multiple of a rank-one orthogonal projector, and $\\operatorname{tr}(F_iF_j)$ is constant on the diagonal and constant off the diagonal.",
+      "id": "sic-definition",
+      "lean_fragment": "def l4hLudersIsSIC (d : ℕ) (e : Fin (d ^ 2) → L4HLudersMatrix d) : Prop :=\n  l4hLudersIsMIC d e ∧\n    (∀ i, ∃ c : ℝ, ∃ p : L4HLudersMatrix d,\n      p.IsHermitian ∧ p * p = p ∧ p.trace = 1 ∧ e i = (c : ℂ) • p) ∧\n    ∃ a b : ℂ, ∀ i j, (e i * e j).trace = if i = j then a else b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9709c8b1b9722eb4e7b1bd8daab293d71f9377ac",
+  "reading": {
+    "en": {
+      "contribution": "The fixed target formalizes the missing implication in every positive dimension. An attaining MIC is a premise, and the conclusion is the existence of a SIC in the same dimension.",
+      "credit": "John B. DeBrota and Blake C. Stacey pose Conjecture 1 and prove the bound and its SIC sufficiency direction in arXiv:1907.10999v2. Its Postscript sketches the unbiased qubit case. The fixed TrureTuring result is a later formal proof of the full implication.",
+      "motivation": "Theorem 2 gives a dimension-dependent upper bound for the typical output entropy of a Lüders MIC channel. Its exact attainment would characterize SIC existence when combined with Conjecture 1.",
+      "statement": "Let $d$ be a positive integer and let $E=(E_i)_{i=1}^{d^2}$ be a minimal informationally complete (MIC) measurement on $\\mathbb C^d$. Its Lüders channel is\n$$\n\\mathcal E_E(X)=\\sum_{i=1}^{d^2}\\sqrt{E_i}\\,X\\,\\sqrt{E_i}.\n$$\nLet $\\mu$ be normalized Haar measure on $\\mathrm U(d)$, take $P_0=|0\\rangle\\langle 0|$, and write $S(\\rho)=-\\operatorname{tr}(\\rho\\log\\rho)$ for von Neumann entropy. DeBrota and Stacey conjecture that if\n$$\n\\int_{\\mathrm U(d)} S\\bigl(\\mathcal E_E(UP_0U^\\dagger)\\bigr)\\,d\\mu(U)\n=\\log(d+1)-\\frac{2}{d+1}\\log 2,\n$$\nthen a symmetric informationally complete (SIC) measurement exists on $\\mathbb C^d$.",
+      "title": "DeBrota–Stacey Conjecture 1 on Lüders entropy saturation and symmetric informationally complete measurements"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化所有正整数维数中的必要方向。以某个 MIC 的平均输出熵恰好达到上界为前提，推出同维数存在一个 SIC。",
+      "credit": "John B. DeBrota 与 Blake C. Stacey 提出猜想 1，并证明熵上界及存在 SIC 时上界可达。arXiv:1907.10999v2 的后记给出二维无偏情形的论证提纲。固定的 TrureTuring 声明给出完整必要方向的后续形式化证明。",
+      "motivation": "定理 2 给出吕德斯 MIC 信道对纯态输入的 Haar 平均输出熵上界。结合猜想 1，能否恰好达到该上界即可刻画相同维数中 SIC 是否存在。",
+      "statement": "设 $d$ 为正整数，$E=(E_i)_{i=1}^{d^2}$ 是 $\\mathbb C^d$ 上的一个最小信息完备测量（MIC）。其吕德斯信道为\n$$\n\\mathcal E_E(X)=\\sum_{i=1}^{d^2}\\sqrt{E_i}\\,X\\,\\sqrt{E_i}.\n$$\n设 $\\mu$ 为酉群 $\\mathrm U(d)$ 上的归一化 Haar 测度，取 $P_0=|0\\rangle\\langle 0|$，并记冯诺依曼熵为 $S(\\rho)=-\\operatorname{tr}(\\rho\\log\\rho)$。DeBrota 与 Stacey 猜想，若\n$$\n\\int_{\\mathrm U(d)} S\\bigl(\\mathcal E_E(UP_0U^\\dagger)\\bigr)\\,d\\mu(U)\n=\\log(d+1)-\\frac{2}{d+1}\\log 2,\n$$\n则 $\\mathbb C^d$ 上存在一个对称信息完备测量（SIC）。",
+      "title": "DeBrota–Stacey 猜想 1：吕德斯信道熵饱和与对称信息完备测量的存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181500-1C35-LudersEntropySaturationSIC",
+  "review_scope": {
+    "boundary_cases": "Dimension zero is excluded. Dimension one is admitted with the identity effect and zero entropy bound. Singular output states use zero spectral contribution at zero.",
+    "correspondence": {
+      "conclusion": "The proposition concludes existence of a rank-one equiangular MIC over the same complex matrix dimension.",
+      "correspondence": "The universally quantified implication Lean states for each MIC is equivalent to the implication from achievability in the original conjecture.",
+      "definitions": "Section I supplies MIC, SIC and Equation (4). The pure-state Haar convention is on page 2, and Section III defines the entropy in Equation (35) on page 4.",
+      "hypotheses": "The frozen proposition assumes a positive finite dimension, a normalized, linearly independent positive MIC, and exact equality of the pure-input averaged output entropy with the bound.",
+      "reviewer": "site-review-HJBgoTD09P-GOBsFIESrG-sHJTqZAjg3pnwNVS4mcnY",
+      "scope": "All positive dimensions are included. The result reviewed here is the necessity implication in Theorem 2 and carries the source's open-question registration.",
+      "source_statement": "Section III, Conjecture 1, page 5, says equality in Theorem 2 is achievable only if a SIC exists in dimension d."
+    },
+    "dependencies": "The frozen file imports Mathlib. Its matrix operations, CFC and Haar measure define the target. The later proof adapter and its fixed TrureTuring import are separate from the target definition.",
+    "domains": "The dimension is a positive natural number. Inputs and effects are complex square matrices. The integral is real, over normalized Haar probability on the compact unitary group.",
+    "nonvacuity": "In dimension one the identity effect is an attaining MIC and a SIC. In dimensions with an existing SIC, Theorem 2 supplies an attaining channel, without assuming all dimensions have a SIC.",
+    "preparer": "site-publication-9709c8b1b9722eb4e7b1bd8daab293d71f9377ac",
+    "reviewer": "site-review-HJBgoTD09P-GOBsFIESrG-sHJTqZAjg3pnwNVS4mcnY",
+    "source_sha256": "e6adcb037c4e4d7bb5584f7229a3257cc4331b82154d55e9e6805106e35d77c2",
+    "target_digest": "b8ec5abaf2c890579a54bd1f4e2e579c139d6903fad6f3ef10c0cd222aaab4f6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John B. DeBrota",
+      "Blake C. Stacey"
+    ],
+    "locator": "arXiv:1907.10999v2, §III “Entropic Optimality”, Conjecture 1 and Theorem 2 (PDF and printed p. 5). The conjecture asks for the necessity direction of attainment of the Haar-averaged entropy bound in Eq. (38).",
+    "path": "README.md",
+    "prior_credit": "DeBrota and Stacey posed Conjecture 1 and proved the bound and the sufficiency direction in Theorem 2. The arXiv v2 Postscript sketches the unbiased two-dimensional case. The referenced TrureTuring declaration proves the full necessity implication.",
+    "revision": "9709c8b1b9722eb4e7b1bd8daab293d71f9377ac",
+    "sha256": "e6adcb037c4e4d7bb5584f7229a3257cc4331b82154d55e9e6805106e35d77c2"
+  },
+  "source_digest": "e6adcb037c4e4d7bb5584f7229a3257cc4331b82154d55e9e6805106e35d77c2",
+  "sources": {
+    "README.md": {
+      "sha256": "e6adcb037c4e4d7bb5584f7229a3257cc4331b82154d55e9e6805106e35d77c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory TopologicalSpace\nopen scoped BigOperators CStarAlgebra ComplexOrder Matrix MatrixOrder\n\nabbrev L4HLudersMatrix (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\n/-- The effects of a minimal informationally complete measurement. -/\ndef l4hLudersIsMIC (d : ℕ) (e : Fin (d ^ 2) → L4HLudersMatrix d) : Prop :=\n  (∀ i, (e i).PosSemidef) ∧\n    (∑ i, e i = 1) ∧ LinearIndependent ℂ e\n\n/-- A rank-one equiangular MIC, with rank one expressed by trace-one projections. -/\ndef l4hLudersIsSIC (d : ℕ) (e : Fin (d ^ 2) → L4HLudersMatrix d) : Prop :=\n  l4hLudersIsMIC d e ∧\n    (∀ i, ∃ c : ℝ, ∃ p : L4HLudersMatrix d,\n      p.IsHermitian ∧ p * p = p ∧ p.trace = 1 ∧ e i = (c : ℂ) • p) ∧\n    ∃ a b : ℂ, ∀ i j, (e i * e j).trace = if i = j then a else b\n\n/-- The Lüders channel applies the positive square root of each effect on both sides. -/\nnoncomputable def l4hLudersOutput {d : ℕ} (e : Fin (d ^ 2) → L4HLudersMatrix d)\n    (x : L4HLudersMatrix d) : L4HLudersMatrix d :=\n  ∑ i, CFC.sqrt (e i) * x * CFC.sqrt (e i)\n\nopen scoped Matrix.Norms.Elementwise in\nprivate theorem l4hLudersUnitaryCompact (d : ℕ) :\n    CompactSpace (Matrix.unitaryGroup (Fin d) ℂ) := by\n  apply isCompact_iff_compactSpace.mp\n  apply Metric.isCompact_of_isClosed_isBounded\n  · exact isClosed_unitary (R := L4HLudersMatrix d)\n  · apply (Metric.isBounded_closedBall (x := (0 : L4HLudersMatrix d)) (r := 1)).subset\n    intro U hU\n    simp only [Metric.mem_closedBall, dist_zero_right]\n    rw [Matrix.norm_le_iff (by norm_num : (0 : ℝ) ≤ 1)]\n    exact entry_norm_bound_of_unitary hU\n\n/-- Uniformly rotate a fixed pure projector and average the output entropy. -/\nnoncomputable def l4hLudersAverageOutputEntropy (d : ℕ) [NeZero d]\n    (e : Fin (d ^ 2) → L4HLudersMatrix d) : ℝ :=\n  letI : CompactSpace (Matrix.unitaryGroup (Fin d) ℂ) := l4hLudersUnitaryCompact d\n  letI : MeasurableSpace (Matrix.unitaryGroup (Fin d) ℂ) := borel _\n  letI : BorelSpace (Matrix.unitaryGroup (Fin d) ℂ) := ⟨rfl⟩\n  ∫ u : Matrix.unitaryGroup (Fin d) ℂ,\n    let p : L4HLudersMatrix d := u.1 * Matrix.single 0 0 1 * u.1ᴴ\n    let output := CStarMatrix.ofMatrix (l4hLudersOutput e p)\n    (Matrix.trace (CStarMatrix.ofMatrix.symm (cfc Real.negMulLog output))).re\n  ∂(Measure.haarMeasure (⊤ : PositiveCompacts (Matrix.unitaryGroup (Fin d) ℂ)))\n\n/-- DeBrota and Stacey, arXiv:1907.10999v2, Conjecture 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) [NeZero d] (e : Fin (d ^ 2) → L4HLudersMatrix d),\n    l4hLudersIsMIC d e →\n    l4hLudersAverageOutputEntropy d e = Real.log (d + 1) - 2 / (d + 1) * Real.log 2 →\n    ∃ f : Fin (d ^ 2) → L4HLudersMatrix d, l4hLudersIsSIC d f\n",
+    "state": "preparing",
+    "target_digest": "b8ec5abaf2c890579a54bd1f4e2e579c139d6903fad6f3ef10c0cd222aaab4f6"
+  },
+  "target_id": "proposition"
+}
