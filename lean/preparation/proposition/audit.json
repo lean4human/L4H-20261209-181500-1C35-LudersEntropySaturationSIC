@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is excluded and dimension one is included with a single effect. There is no lower cutoff at dimension two.",
+      "clause": "positive-dimension-and-family",
+      "conclusion": "The dimension fixed by these binders is the one used throughout both the attainment premise and the existence conclusion.",
+      "definitions": "Fin d indexes both rows and columns of a complex operator on the finite Hilbert space, and Fin (d ^ 2) indexes its effects.",
+      "dependencies": "Section I fixes the dimension and number of effects. The Haar input construction uses the index zero in Fin d.",
+      "hypotheses": "NeZero d imposes positive natural dimension. The MIC condition is a premise on the universally bound family e.",
+      "nonvacuity": "For dimension one the singleton identity supplies an actual MIC. In higher dimensions the paper also constructs MICs via quasi-SICs.",
+      "quantifiers": "The target universally introduces a natural dimension, its nonzero instance, and every indexed candidate MIC of that dimension.",
+      "scope_and_credit": "Section III, Conjecture 1 is the source for the unrestricted positive-dimensional quantification. The Postscript treats a special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When d equals one the sum condition forces the only effect to be the identity, which is positive and nonzero.",
+      "clause": "mic-definition",
+      "conclusion": "These conditions qualify the input measurement of the exact entropy implication and are also part of the definition of a SIC.",
+      "definitions": "PosSemidef, the finite sum to the matrix identity, and LinearIndependent over the complex field give the MIC definition.",
+      "dependencies": "For Hermitian effects, real and complex linear independence are equivalent by taking the Hermitian and skew-Hermitian parts of a relation.",
+      "hypotheses": "The declaration binds an arbitrary indexed family and requires all three MIC conditions jointly.",
+      "nonvacuity": "Linear independence rules out zero effects. Since the complex matrix space has dimension d squared, independence already gives a basis.",
+      "quantifiers": "Positivity is checked for every effect. The sum and complex linear independence concern the entire family of d squared effects.",
+      "scope_and_credit": "The mathematical conditions come from the opening MIC definition in Section I, PDF page 1. No equal-weight condition occurs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The continuous-functional-calculus square root remains defined on singular positive effects and needs no inverse.",
+      "clause": "luders-channel",
+      "conclusion": "The displayed map is exactly l4hLudersOutput. Evaluating it at the rotated pure projector yields the matrix used for entropy.",
+      "definitions": "Each term is the matrix product of the positive square root, the input matrix, and the same positive square root.",
+      "dependencies": "Equation (4), page 1, provides the channel. This definition uses ordinary matrix multiplication and the matrix CFC square root.",
+      "hypotheses": "Positive semidefiniteness of each effect identifies CFC.sqrt with its principal square root. The MIC sum is the identity.",
+      "nonvacuity": "For trace-one positive inputs the summands are positive and trace preservation follows by cyclicity and the MIC sum.",
+      "quantifiers": "The channel accepts an arbitrary matrix and sums once over each of the same d squared MIC effects.",
+      "scope_and_credit": "The channel is the Lüders channel of the measured MIC. Equation (4) gives the same expression for states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The projector exists because d is nonzero. For dimension one this orbit is a singleton and normalized Haar averaging is unchanged.",
+      "clause": "haar-pure-input",
+      "conclusion": "The pushforward by unitary conjugation is the invariant pure-state probability distribution used for the paper's average.",
+      "definitions": "Matrix.single 0 0 1 is the projector on the first basis vector. Unitary conjugation produces every rank-one orthogonal projector.",
+      "dependencies": "The frozen compactness result uses closedness and the elementwise unitary bound. Page 2 and Section III establish the averaging convention.",
+      "hypotheses": "The compact unitary group has its Borel measurable space, and Haar measure is normalized on the whole group by top positive compacts.",
+      "nonvacuity": "Unitary transitivity gives the entire pure-state orbit, and normalized Haar measure gives mass one to the integrating space.",
+      "quantifiers": "The integral ranges over the entire unitary group in the fixed dimension. The initial projector is fixed independently of e.",
+      "scope_and_credit": "This is the Haar average of entropy over pure system inputs in Theorem 2. The paper defines entropy exchange separately in Equation (39).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula admits density matrices with zero eigenvalues by the continuous extension at zero, and gives zero for pure states.",
+      "clause": "von-neumann-entropy",
+      "conclusion": "The real part of the trace equals the real von Neumann entropy defined by Equation (35), since the spectral values are real.",
+      "definitions": "Real.negMulLog applied by continuous functional calculus gives the spectral function x to minus x log x. Matrix trace sums its spectral values.",
+      "dependencies": "Equation (35) supplies the entropy formula. Continuous functional calculus and the ordinary matrix trace implement its spectral interpretation.",
+      "hypotheses": "Under the MIC premise the output matrix is positive semidefinite with trace one, so this spectral entropy applies to a density matrix.",
+      "nonvacuity": "The effective entropy can vary with the output spectral weights, and trace one ensures a normalized spectrum.",
+      "quantifiers": "The output of the Lüders map for each unitary input is the argument of the entropy function inside the integral.",
+      "scope_and_credit": "Theorem 2 averages this individual output entropy over pure inputs. The trace is applied before integrating.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the limiting contribution is zero, and at one the logarithm vanishes. Both boundaries are allowed.",
+      "clause": "entropy-log-convention",
+      "conclusion": "With this convention the scalar entropy is continuous on the nonnegative spectrum, including zero and one.",
+      "definitions": "The Real.negMulLog function uses Real.log and has value zero at zero, implementing the entropy convention for singular states.",
+      "dependencies": "Equation (35) and the discussion on page 5 identify von Neumann entropy with Shannon entropy of the spectrum.",
+      "hypotheses": "The output eigenvalues are nonnegative under the MIC assumption. There is no full-rank hypothesis on the outputs.",
+      "nonvacuity": "Rank-one output in dimension one uses log one directly, and the same definition also permits zero eigenvalues in larger dimensions.",
+      "quantifiers": "The scalar function is evaluated on each spectral value of each output matrix appearing in the Haar integral.",
+      "scope_and_credit": "The real natural logarithm is used both in the entropy functional and in the right-hand side of the equality in Equation (38).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d equal to one the denominator is two and the bound is zero. For every positive d the denominator stays nonzero.",
+      "clause": "exact-entropy-saturation",
+      "conclusion": "The equality is the antecedent of the implication that supplies a SIC. The upper-bound inequality itself is Theorem 2.",
+      "definitions": "The right-hand side is natural log of d plus one minus the product of two over d plus one and natural log of two.",
+      "dependencies": "Section III, Theorem 2 and Equation (38), provide the scalar bound. The integrand and measure use the previous definitions.",
+      "hypotheses": "The input family has already been assumed to be a MIC, and the next hypothesis is a real equality at the entropy bound.",
+      "nonvacuity": "For a dimension with a SIC the paper supplies an attaining channel. In dimension one the identity measurement gives an entropy average of zero.",
+      "quantifiers": "Exact equality of the scalar Haar average is tested on each dimension and each MIC in the preceding binders.",
+      "scope_and_credit": "Conjecture 1 is the necessity direction of achievability of this bound. Theorem 2 proves the sufficiency direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension-one singleton identity can serve as the witness, whose off-diagonal Gram condition is vacuous.",
+      "clause": "same-dimension-sic-existence",
+      "conclusion": "A SIC exists in that dimension. Universal implication for each attaining e is equivalent to implication from existence of any such e.",
+      "definitions": "The predicate l4hLudersIsSIC requires a rank-one equiangular MIC on the underlying complex matrix space.",
+      "dependencies": "Existence uses the source definition of a SIC from Section I. No result about entropy exchange is required as part of this proposition.",
+      "hypotheses": "For a fixed dimension the assertion applies when some MIC has a Haar-averaged entropy that exactly attains the bound.",
+      "nonvacuity": "The output witness is a concrete measurement family under the premise. A known SIC furnishes an instance of both sides in its dimension.",
+      "quantifiers": "The witness f is existential and is indexed by Fin (d ^ 2) over the very same dimension d as the premise.",
+      "scope_and_credit": "DeBrota and Stacey pose this exact conditional existence claim in Conjecture 1. The v2 Postscript sketches the unbiased qubit case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one there is one Gram diagonal entry and no off-diagonal pair, so any off-diagonal constant suffices.",
+      "clause": "sic-definition",
+      "conclusion": "A witness satisfying these conditions is a SIC in the paper's sense of a rank-one equiangular MIC.",
+      "definitions": "A Hermitian idempotent with trace one is an orthogonal projection of rank one. The two constants describe diagonal and off-diagonal trace products.",
+      "dependencies": "Section I, page 1, defines SIC before giving its derived overlaps in Equation (1). The target uses the definition through constant trace products.",
+      "hypotheses": "The family also satisfies IsMIC. Its positivity and independence make every scalar c multiplying the trace-one projection strictly positive.",
+      "nonvacuity": "Linear independence ensures each effect is nonzero, and trace cyclicity makes Hilbert–Schmidt trace products real for Hermitian effects.",
+      "quantifiers": "The rank-one condition is universal over effects, and a single pair of trace constants is chosen for all ordered index pairs.",
+      "scope_and_credit": "The source definition and the target both require positivity, normalization, minimal informational completeness, rank one, and equiangularity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a6d616aaff216e5e19a3db5d4db4fd5b34a813c19130f0dcbbbab6feded9592",
+  "repository": "lean4human/L4H-20261209-181500-1C35-LudersEntropySaturationSIC",
+  "reviewer_operation": "site-review-HJBgoTD09P-GOBsFIESrG-sHJTqZAjg3pnwNVS4mcnY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean excerpts jointly cover every logical and definitional clause of Conjecture 1. Section I and Equations (4) and (35) identify the channel and entropy, page 2 and Section III identify the pure-state Haar measure, and Equation (38) gives the exact real threshold. Fixing a positive dimension, existence of an attaining MIC implies SIC existence exactly when every attaining MIC implies SIC existence. Theorem 2 provides the bound and opposite direction, and the Postscript supplies only a special-case sketch.",
+  "source_digest": "e6adcb037c4e4d7bb5584f7229a3257cc4331b82154d55e9e6805106e35d77c2",
+  "target_id": "proposition"
+}
