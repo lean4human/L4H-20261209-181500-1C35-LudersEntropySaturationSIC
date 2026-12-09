@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181500-1C35-LudersEntropySaturationSIC",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be a positive integer and let $E=(E_i)_{i=1}^{d^2}$ be a minimal informationally complete (MIC) measurement on $\\mathbb C^d$. Its Lüders channel is\n$$\n\\mathcal E_E(X)=\\sum_{i=1}^{d^2}\\sqrt{E_i}\\,X\\,\\sqrt{E_i}.\n$$\nLet $\\mu$ be normalized Haar measure on $\\mathrm U(d)$, take $P_0=|0\\rangle\\langle 0|$, and write $S(\\rho)=-\\operatorname{tr}(\\rho\\log\\rho)$ for von Neumann entropy. DeBrota and Stacey conjecture that if\n$$\n\\int_{\\mathrm U(d)} S\\bigl(\\mathcal E_E(UP_0U^\\dagger)\\bigr)\\,d\\mu(U)\n=\\log(d+1)-\\frac{2}{d+1}\\log 2,\n$$\nthen a symmetric informationally complete (SIC) measurement exists on $\\mathbb C^d$.",
+          "title": "DeBrota–Stacey Conjecture 1 on Lüders entropy saturation and symmetric informationally complete measurements",
+          "value": "Theorem 2 bounds the typical output entropy and shows that a SIC in the same dimension attains the bound. The conjectured converse makes exact attainment of this bound an entropy-based characterization of SIC existence."
+        },
+        "zh": {
+          "statement": "设 $d$ 为正整数，$E=(E_i)_{i=1}^{d^2}$ 是 $\\mathbb C^d$ 上的一个最小信息完备测量（MIC）。其吕德斯信道为\n$$\n\\mathcal E_E(X)=\\sum_{i=1}^{d^2}\\sqrt{E_i}\\,X\\,\\sqrt{E_i}.\n$$\n设 $\\mu$ 为酉群 $\\mathrm U(d)$ 上的归一化 Haar 测度，取 $P_0=|0\\rangle\\langle 0|$，并记冯诺依曼熵为 $S(\\rho)=-\\operatorname{tr}(\\rho\\log\\rho)$。DeBrota 与 Stacey 猜想，若\n$$\n\\int_{\\mathrm U(d)} S\\bigl(\\mathcal E_E(UP_0U^\\dagger)\\bigr)\\,d\\mu(U)\n=\\log(d+1)-\\frac{2}{d+1}\\log 2,\n$$\n则 $\\mathbb C^d$ 上存在一个对称信息完备测量（SIC）。",
+          "title": "DeBrota–Stacey 猜想 1：吕德斯信道熵饱和与对称信息完备测量的存在性",
+          "value": "定理 2 给出纯态输入的平均输出熵上界，并证明同一维数中的 SIC 可达到该上界。猜想给出逆向蕴含，从而用熵上界能否恰好达到刻画 SIC 是否存在。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John B. DeBrota",
+          "Blake C. Stacey"
+        ],
+        "locator": "arXiv:1907.10999v2, §III “Entropic Optimality”, Conjecture 1 and Theorem 2 (PDF and printed p. 5). The conjecture asks for the necessity direction of attainment of the Haar-averaged entropy bound in Eq. (38).",
+        "path": "README.md",
+        "prior_credit": "DeBrota and Stacey posed Conjecture 1 and proved the bound and the sufficiency direction in Theorem 2. The arXiv v2 Postscript sketches the unbiased two-dimensional case. The referenced TrureTuring declaration proves the full necessity implication.",
+        "revision": "9709c8b1b9722eb4e7b1bd8daab293d71f9377ac",
+        "sha256": "e6adcb037c4e4d7bb5584f7229a3257cc4331b82154d55e9e6805106e35d77c2"
+      },
+      "state": "preparing",
+      "target_digest": "b8ec5abaf2c890579a54bd1f4e2e579c139d6903fad6f3ef10c0cd222aaab4f6"
+    }
+  }
 }
