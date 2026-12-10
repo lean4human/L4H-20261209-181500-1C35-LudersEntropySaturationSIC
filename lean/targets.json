@@ -32,11 +32,11 @@
         "locator": "arXiv:1907.10999v2, §III “Entropic Optimality”, Conjecture 1 and Theorem 2 (PDF and printed p. 5). The conjecture asks for the necessity direction of attainment of the Haar-averaged entropy bound in Eq. (38).",
         "path": "README.md",
         "prior_credit": "DeBrota and Stacey posed Conjecture 1 and proved the bound and the sufficiency direction in Theorem 2. The arXiv v2 Postscript sketches the unbiased two-dimensional case. The referenced TrureTuring declaration proves the full necessity implication.",
-        "revision": "9709c8b1b9722eb4e7b1bd8daab293d71f9377ac",
-        "sha256": "e6adcb037c4e4d7bb5584f7229a3257cc4331b82154d55e9e6805106e35d77c2"
+        "revision": "01a3ff2d0b6a8251c5f420b8efae2231b63ccd19",
+        "sha256": "bea71710df5bc6bfb421c65d07f8057b1ec8953080fc44750a67510a1cc58639"
       },
       "state": "preparing",
-      "target_digest": "b8ec5abaf2c890579a54bd1f4e2e579c139d6903fad6f3ef10c0cd222aaab4f6"
+      "target_digest": "f1f0a623a4136aa895debfb3b109c98fd6d1d0135d6a8a546399559a45265258"
     }
   }
 }
