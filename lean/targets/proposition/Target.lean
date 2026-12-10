@@ -40,6 +40,8 @@ noncomputable def l4hLudersAverageOutputEntropy (d : ℕ) [NeZero d]
   letI : CompactSpace (Matrix.unitaryGroup (Fin d) ℂ) := l4hLudersUnitaryCompact d
   letI : MeasurableSpace (Matrix.unitaryGroup (Fin d) ℂ) := borel _
   letI : BorelSpace (Matrix.unitaryGroup (Fin d) ℂ) := ⟨rfl⟩
+  letI : ContinuousFunctionalCalculus ℝ (CStarMatrix (Fin d) (Fin d) ℂ) IsSelfAdjoint :=
+    IsSelfAdjoint.instIsometricContinuousFunctionalCalculus.toContinuousFunctionalCalculus
   ∫ u : Matrix.unitaryGroup (Fin d) ℂ,
     let p : L4HLudersMatrix d := u.1 * Matrix.single 0 0 1 * u.1ᴴ
     let output := CStarMatrix.ofMatrix (l4hLudersOutput e p)
