@@ -24,6 +24,30 @@
           "value": "定理 2 给出纯态输入的平均输出熵上界，并证明同一维数中的 SIC 可达到该上界。猜想给出逆向蕴含，从而用熵上界能否恰好达到刻画 SIC 是否存在。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one is included and gives the identity MIC and zero entropy. NeZero excludes zero dimension, and the continuous entropy function handles zero eigenvalues.",
+        "correspondence": {
+          "conclusion": "The consequence is existence of a rank-one equiangular MIC in the same complex dimension as the attaining measurement.",
+          "correspondence": "A universally quantified conditional for each attaining MIC expresses the paper’s attainable-equality antecedent because the SIC existence conclusion depends only on the dimension.",
+          "definitions": "The §I definitions supply MIC and rank-one equiangular SIC, Eq. (4) gives the channel, and the pure-input Haar convention and Eq. (35) give the entropy average.",
+          "hypotheses": "The frozen target fixes a positive dimension and a MIC and assumes equality at the real bound of Eq. (38).",
+          "reviewer": "site-review-OJa4IELw0t3lH_QGJv6dpRT_utS7CJmj8mkfJqZpRxs",
+          "scope": "The registered claim is the necessity direction in Conjecture 1. Theorem 2 supplies sufficiency, and the arXiv v2 Postscript sketches the unbiased two-dimensional case.",
+          "source_statement": "Conjecture 1 on p. 5 of arXiv:1907.10999v2 asks whether equality in Theorem 2 is achievable only if a SIC exists in dimension d."
+        },
+        "dependencies": "The target uses Mathlib matrix order and functional calculus, a local compactness proof for the unitary group, normalized Haar measure, and the real trace of the entropy operator.",
+        "domains": "Positive natural dimensions, complex matrices on Fin d, effect families on Fin (d ^ 2), and the whole compact unitary group with its normalized Borel Haar measure.",
+        "evidence": {
+          "audit_sha256": "89314f1381989e828d4798b3d2b4370ec448a6a9d4afa9ea8d013bf4b178d6e0",
+          "owner_pull_request": 2,
+          "proposal_sha256": "fc039fc1936a640f770d6a378ea757b95900fa6f90382b6dcb324999334dea8f"
+        },
+        "nonvacuity": "The singleton identity in dimension one is a MIC, attains the zero bound and satisfies the SIC predicate. The source also gives attainment whenever a SIC exists.",
+        "preparer": "site-publication-01a3ff2d0b6a8251c5f420b8efae2231b63ccd19",
+        "reviewer": "site-review-OJa4IELw0t3lH_QGJv6dpRT_utS7CJmj8mkfJqZpRxs",
+        "source_sha256": "bea71710df5bc6bfb421c65d07f8057b1ec8953080fc44750a67510a1cc58639",
+        "target_digest": "f1f0a623a4136aa895debfb3b109c98fd6d1d0135d6a8a546399559a45265258"
+      },
       "source": {
         "authors": [
           "John B. DeBrota",
@@ -35,7 +59,7 @@
         "revision": "01a3ff2d0b6a8251c5f420b8efae2231b63ccd19",
         "sha256": "bea71710df5bc6bfb421c65d07f8057b1ec8953080fc44750a67510a1cc58639"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f1f0a623a4136aa895debfb3b109c98fd6d1d0135d6a8a546399559a45265258"
     }
   }
